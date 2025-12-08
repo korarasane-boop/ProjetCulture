@@ -10,7 +10,7 @@ use App\Http\Controllers\Moderator\ContentModerationController;
 use App\Http\Controllers\Moderator\MonitoringController as ModeratorMonitoringController;
 use App\Http\Controllers\Public\CommentController as PublicCommentController;
 use App\Http\Controllers\Public\ContentController as PublicContentController;
-use App\Http\Controllers\Public\HeritageController;
+use App\Http\Controllers\Public\PatrimoineController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
@@ -21,7 +21,7 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
-Route::get('patrimoine', HeritageController::class)->name('heritage');
+Route::get('patrimoine', PatrimoineController::class)->name('patrimoine');
 
 Route::prefix('contenus')->name('contents.')->group(function () {
     Route::get('/', [PublicContentController::class, 'index'])->name('index');
