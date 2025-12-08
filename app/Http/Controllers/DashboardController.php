@@ -87,6 +87,7 @@ class DashboardController extends Controller
             ->get()
             ->map(fn ($request) => [
                 'id' => $request->id,
+                'user_id' => $request->user?->id,
                 'applicant' => $request->user?->name,
                 'email' => $request->user?->email,
                 'role' => $request->requestedRole?->name,

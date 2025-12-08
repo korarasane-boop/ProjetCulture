@@ -15,6 +15,7 @@ class ContributionRequestController extends Controller
 {
     public function index(Request $request): Response|AnonymousResourceCollection
     {
+        $isInertia = (bool) $request->header('X-Inertia');
         $status = $request->input('status');
 
         $requests = ContributionRequest::query()
@@ -24,7 +25,7 @@ class ContributionRequestController extends Controller
             ->paginate($request->integer('per_page', 20))
             ->withQueryString();
 
-        if ($request->expectsJson()) {
+        if ($request->expectsJson() && ! $isInertia) {
             return ContributionRequestResource::collection($requests);
         }
 

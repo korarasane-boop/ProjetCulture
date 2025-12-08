@@ -21,6 +21,7 @@ type SummaryCard = { label: string; value: number; helper?: string };
 type StatusBreakdown = Record<'brouillon' | 'en_attente' | 'publie' | 'archive', number>;
 type ContributionItem = {
     id: number;
+    user_id?: number | null;
     applicant?: string | null;
     email?: string | null;
     role?: string | null;
@@ -385,16 +386,26 @@ function UserManagementSection({ management }: { management: AdminDashboardData[
         <section id="users" className="grid gap-4 xl:grid-cols-3">
             <Card className={cn(cardSurface, 'xl:col-span-2')}>
                 <CardHeader className="gap-4">
-                    <div className="flex items-center gap-3">
-                        <div className="rounded-2xl border border-white/40 bg-white/10 p-2 text-white">
-                            <UsersRound className="h-5 w-5" />
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                        <div className="flex items-center gap-3">
+                            <div className="rounded-2xl border border-white/40 bg-white/10 p-2 text-white">
+                                <UsersRound className="h-5 w-5" />
+                            </div>
+                            <div>
+                                <CardTitle className="text-white">Gestion des utilisateurs</CardTitle>
+                                <CardDescription className="text-white/70">
+                                    Nouvelles arrivees et roles attribues recemment
+                                </CardDescription>
+                            </div>
                         </div>
-                        <div>
-                            <CardTitle className="text-white">Gestion des utilisateurs</CardTitle>
-                            <CardDescription className="text-white/70">
-                                Nouvelles arrivees et roles attribues recemment
-                            </CardDescription>
-                        </div>
+                        <Button
+                            asChild
+                            variant="outline"
+                            size="sm"
+                            className="border-white/60 text-white hover:bg-white/10"
+                        >
+                            <Link href={adminRoutes.users.index().url}>Tout voir</Link>
+                        </Button>
                     </div>
                 </CardHeader>
                 <CardContent>
@@ -404,7 +415,12 @@ function UserManagementSection({ management }: { management: AdminDashboardData[
                                 <li key={user.id} className="rounded-lg border border-border/70 px-4 py-3">
                                     <div className="flex flex-wrap items-center justify-between gap-3">
                                         <div>
-                                            <p className="font-semibold text-white">{user.name}</p>
+                                            <Link
+                                                href={adminRoutes.users.show({ user: user.id }).url}
+                                                className="font-semibold text-white underline-offset-4 hover:underline"
+                                            >
+                                                {user.name}
+                                            </Link>
                                             <a
                                                 href={`mailto:${user.email}`}
                                                 className="text-sm text-white/70 underline-offset-4 hover:underline"
@@ -504,6 +520,10 @@ function ContributionRequestItem({ item }: { item: ContributionItem }) {
         status: '' as 'approuve' | 'refuse' | '',
     });
 
+    const profileUrl = item.user_id
+        ? adminRoutes.users.show({ user: item.user_id }).url
+        : null;
+
     const submitDecision = (decision: 'approuve' | 'refuse') => {
         form.transform((data) => ({
             ...data,
@@ -520,7 +540,16 @@ function ContributionRequestItem({ item }: { item: ContributionItem }) {
         <li className="rounded-2xl border border-border/70 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <p className="font-semibold text-white">{item.applicant ?? 'Candidat inconnu'}</p>
+                    {profileUrl ? (
+                        <Link
+                            href={profileUrl}
+                            className="font-semibold text-white underline-offset-4 hover:underline"
+                        >
+                            {item.applicant ?? 'Candidat inconnu'}
+                        </Link>
+                    ) : (
+                        <p className="font-semibold text-white">{item.applicant ?? 'Candidat inconnu'}</p>
+                    )}
                     <p className="text-sm text-white/70">{item.email ?? 'Email manquant'}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -576,6 +605,17 @@ function ContributionRequestItem({ item }: { item: ContributionItem }) {
                 >
                     Approuver
                 </Button>
+                {profileUrl && (
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="border-white/50 text-white"
+                        asChild
+                    >
+                        <Link href={profileUrl}>Voir le profil</Link>
+                    </Button>
+                )}
             </div>
         </li>
     );

@@ -16,8 +16,8 @@ class ContributionRequestResource extends JsonResource
             'statut' => $this->status,
             'motivation' => $this->motivation,
             'portfolio' => $this->portfolio_url,
-            'soumise_le' => $this->created_at,
-            'revue_le' => $this->reviewed_at,
+            'soumise_le' => optional($this->created_at)->toIso8601String(),
+            'revue_le' => optional($this->reviewed_at)->toIso8601String(),
             'notes' => $this->review_notes,
             'role_demande' => $this->whenLoaded('requestedRole', fn () => [
                 'id' => $this->requestedRole->id,

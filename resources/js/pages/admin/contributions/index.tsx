@@ -149,6 +149,10 @@ function ContributionCard({ request }: { request: ContributionRecord }) {
         status: '' as 'approuve' | 'refuse' | '',
     });
 
+    const profileUrl = request.demandeur?.id
+        ? adminRoutes.users.show({ user: request.demandeur.id }).url
+        : null;
+
     const submitDecision = (decision: 'approuve' | 'refuse') => {
         form.transform((data) => ({
             ...data,
@@ -168,9 +172,18 @@ function ContributionCard({ request }: { request: ContributionRecord }) {
             <CardHeader className="gap-4">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                     <div>
-                        <CardTitle className="text-lg font-semibold text-foreground">
-                            {request.demandeur?.nom ?? 'Candidat inconnu'}
-                        </CardTitle>
+                        {profileUrl ? (
+                            <Link
+                                href={profileUrl}
+                                className="text-lg font-semibold text-foreground underline-offset-4 hover:underline"
+                            >
+                                {request.demandeur?.nom ?? 'Candidat inconnu'}
+                            </Link>
+                        ) : (
+                            <CardTitle className="text-lg font-semibold text-foreground">
+                                {request.demandeur?.nom ?? 'Candidat inconnu'}
+                            </CardTitle>
+                        )}
                         <CardDescription className="text-sm text-muted-foreground">
                             {request.demandeur?.email ?? 'Email manquant'}
                         </CardDescription>
@@ -240,6 +253,16 @@ function ContributionCard({ request }: { request: ContributionRecord }) {
                         {form.processing ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
                         Approuver
                     </Button>
+                    {profileUrl && (
+                        <Button
+                            type="button"
+                            variant="outline"
+                            className="border-border/70"
+                            asChild
+                        >
+                            <Link href={profileUrl}>Voir le profil</Link>
+                        </Button>
+                    )}
                 </div>
             </CardContent>
         </Card>

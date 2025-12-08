@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ContentController as AdminContentController;
 use App\Http\Controllers\Admin\ContributionRequestController as AdminContributionRequestController;
 use App\Http\Controllers\Admin\MonitoringController as AdminMonitoringController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Author\ContentController as AuthorContentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ContributionRequestController;
@@ -75,6 +76,10 @@ Route::middleware(['auth', 'verified', 'role:administrateur'])
             ->name('contributions.update');
 
         Route::get('monitoring', [AdminMonitoringController::class, 'overview'])->name('monitoring');
+
+        Route::get('utilisateurs', [AdminUserController::class, 'index'])->name('users.index');
+        Route::get('utilisateurs/{user}', [AdminUserController::class, 'show'])->name('users.show');
+        Route::patch('utilisateurs/{user}', [AdminUserController::class, 'update'])->name('users.update');
     });
 
 require __DIR__.'/settings.php';
